@@ -1,0 +1,6 @@
+{
+  "name": "PAWPAL",
+  "description": "Find Your Best Friend, Give Them a Forever Home. Platform adopsi hewan bertanggung jawab dengan pencarian lokasi shelter terdekat.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

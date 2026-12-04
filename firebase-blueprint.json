@@ -1,0 +1,602 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public-safe user profile without PII",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII for user contact and adoption defaults",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "occupation": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role lookup record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Shelter": {
+      "title": "Shelter",
+      "description": "Partner animal shelter with geographic coordinates",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 250
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "hours": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "city", "district", "address", "lat", "lng", "hours", "createdAt"]
+    },
+    "Animal": {
+      "title": "Animal",
+      "description": "Adoptable pet listing",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "species": {
+          "type": "string",
+          "enum": ["Kucing", "Anjing", "Kelinci", "Hamster", "Burung"]
+        },
+        "breed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ageMonths": {
+          "type": "number"
+        },
+        "ageLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "ageCategory": {
+          "type": "string",
+          "enum": ["Bayi", "Muda", "Dewasa"]
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Jantan", "Betina"]
+        },
+        "shelterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shelterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 250
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "in_process", "adopted"]
+        },
+        "healthStatus": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "vaccinationHistory": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "temperament": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id", "name", "species", "breed", "ageMonths", "ageLabel", "ageCategory",
+        "gender", "shelterId", "shelterName", "city", "address", "lat", "lng",
+        "status", "healthStatus", "vaccinationHistory", "temperament", "description",
+        "imageUrl", "createdAt", "updatedAt"
+      ]
+    },
+    "AdoptionRequest": {
+      "title": "AdoptionRequest",
+      "description": "User adoption application for a specific animal",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "animalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "animalName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "animalSpecies": {
+          "type": "string",
+          "enum": ["Kucing", "Anjing", "Kelinci", "Hamster", "Burung"]
+        },
+        "animalImageUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "shelterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "shelterCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "occupation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "petExperience": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "housingCondition": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "commitmentAgreed": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "under_review", "approved", "rejected", "completed"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId", "animalId", "animalName", "animalSpecies", "animalImageUrl",
+        "shelterName", "shelterCity", "fullName", "email", "phone", "address",
+        "occupation", "petExperience", "reason", "housingCondition",
+        "commitmentAgreed", "status", "adminNotes", "createdAt", "updatedAt"
+      ]
+    },
+    "AdoptionHistory": {
+      "title": "AdoptionHistory",
+      "description": "Public success story of a completed adoption without PII",
+      "type": "object",
+      "properties": {
+        "animalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "animalName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "animalSpecies": {
+          "type": "string",
+          "enum": ["Kucing", "Anjing", "Kelinci", "Hamster", "Burung"]
+        },
+        "animalBreed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "animalImageUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "adopterFirstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "story": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "adoptedDateLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 50
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "animalId", "animalName", "animalSpecies", "animalBreed",
+        "animalImageUrl", "adopterFirstName", "city", "story",
+        "adoptedDateLabel", "createdAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "User favorite animal bookmark",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "animalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "animalName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "species": {
+          "type": "string",
+          "enum": ["Kucing", "Anjing", "Kelinci", "Hamster", "Burung"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "shelterCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "animalId", "animalName", "species", "imageUrl", "shelterCity", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Status change notification sent to adopter",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "animalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "animalName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "under_review", "approved", "rejected", "completed"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "requestId", "animalId", "animalName", "status", "title", "message", "read", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Support message sent from Contact page",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public user profile records without PII"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII contact fields isolated per user"
+    },
+    "/users/{userId}/wishlist/{animalId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User favorite animals"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Status update notifications for user"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized PAWPAL admin records"
+    },
+    "/shelters/{shelterId}": {
+      "schema": { "$ref": "#/entities/Shelter" },
+      "description": "Partner shelters with coordinates"
+    },
+    "/animals/{animalId}": {
+      "schema": { "$ref": "#/entities/Animal" },
+      "description": "Adoptable pet catalog"
+    },
+    "/adoption_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/AdoptionRequest" },
+      "description": "Adoption applications submitted by users"
+    },
+    "/adoption_history/{historyId}": {
+      "schema": { "$ref": "#/entities/AdoptionHistory" },
+      "description": "Completed adoption success stories"
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "User support inquiries"
+    }
+  }
+}
