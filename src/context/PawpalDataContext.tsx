@@ -142,41 +142,57 @@ export const PawpalDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const seedInitialData = useCallback(async () => {
     if (!isAdmin) return;
-    const existingAnimals = await getDocs(collection(db, 'animals'));
-    const existingShelters = await getDocs(collection(db, 'shelters'));
-    if (!existingAnimals.empty && !existingShelters.empty) return;
 
-    const batchShelters = writeBatch(db);
-    for (const s of INITIAL_SHELTERS) {
-      batchShelters.set(doc(db, 'shelters', s.id), {
-        ...s,
-        createdAt: serverTimestamp(),
-      });
-    }
-    try {
-      await batchShelters.commit();
-    } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, 'shelters');
+    const [existingShelters, existingAnimals, existingHistory] = await Promise.all([
+      getDocs(collection(db, 'shelters')),
+      getDocs(collection(db, 'animals')),
+      getDocs(collection(db, 'adoption_history')),
+    ]);
+
+    const existingShelterIds = new Set(existingShelters.docs.map((d) => d.id));
+    const existingAnimalIds = new Set(existingAnimals.docs.map((d) => d.id));
+    const existingHistoryIds = new Set(existingHistory.docs.map((d) => d.id));
+
+    const missingShelters = INITIAL_SHELTERS.filter((s) => !existingShelterIds.has(s.id));
+    if (missingShelters.length > 0) {
+      const batchShelters = writeBatch(db);
+      for (const s of missingShelters) {
+        batchShelters.set(doc(db, 'shelters', s.id), {
+          ...s,
+          createdAt: serverTimestamp(),
+        });
+      }
+      try {
+        await batchShelters.commit();
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, 'shelters');
+      }
     }
 
-    const batchAnimals = writeBatch(db);
-    for (const a of INITIAL_ANIMALS) {
-      batchAnimals.set(doc(db, 'animals', a.id), {
-        ...a,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-    for (const h of INITIAL_HISTORY) {
-      batchAnimals.set(doc(db, 'adoption_history', h.id), {
-        ...h,
-        createdAt: serverTimestamp(),
-      });
-    }
-    try {
-      await batchAnimals.commit();
-    } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, 'animals');
+    const missingAnimals = INITIAL_ANIMALS.filter((a) => !existingAnimalIds.has(a.id));
+    const missingHistory = INITIAL_HISTORY.filter((h) => !existingHistoryIds.has(h.id));
+
+    if (missingAnimals.length > 0 || missingHistory.length > 0) {
+      const batchCatalog = writeBatch(db);
+      for (const a of missingAnimals) {
+        batchCatalog.set(doc(db, 'animals', a.id), {
+          ...a,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      }
+      for (const h of missingHistory) {
+        const { id: histId, ...historyData } = h;
+        batchCatalog.set(doc(db, 'adoption_history', histId), {
+          ...historyData,
+          createdAt: serverTimestamp(),
+        });
+      }
+      try {
+        await batchCatalog.commit();
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, 'animals');
+      }
     }
   }, [isAdmin]);
 

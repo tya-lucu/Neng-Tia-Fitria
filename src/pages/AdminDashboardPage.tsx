@@ -338,8 +338,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               <button
                 type="button"
                 onClick={async () => {
-                  await seedInitialData();
-                  onToast('Data awal shelter & hewan berhasil disimpan ke Firestore.');
+                  try {
+                    await seedInitialData();
+                    onToast('Data awal shelter & hewan berhasil disimpan ke Firestore.');
+                  } catch {
+                    onToast('Gagal menyimpan data awal ke Firestore. Periksa izin akun Admin.');
+                  }
                 }}
                 className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#F6D8C6] text-[#6D422B] text-xs font-semibold"
               >
